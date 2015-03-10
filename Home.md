@@ -22,7 +22,7 @@ If you're still reading, you must be dead set on using libstephen.  Here are the
 
 ## Data Structures
 
-* [Linked List (smb_ll)](smb_ll)
+* [Linked List (smb_ll)](Linked List (smb_ll))
 * [Array List (smb_ll)](smb_ll)
 * [Hash Table (smb_ht)](smb_ht)
 
