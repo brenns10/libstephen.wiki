@@ -10,6 +10,7 @@ If you're still reading, you must be dead set on using libstephen.  Here are the
 
 * A single "generic" type, called `DATA`.  This is an 8-byte union.  It can contain a very big integer, or a pointer, or a double.  You can access these through the fields `data_llint`, `data_ptr`, and `data_dbl` respectively.
 * A simple "object oriented" approach.  I'm not pursuing true object oriented programming in C, since that's painful.  But I create structs, and then write functions to operate on them.
+* Uniform error handling, through a pointer to a status variable accepted by any function that can produce an error (memory allocation errors are not handled).
 * A consistent object lifetime, inspired by C++.  I like the freedom of being able to allocate an object on the stack or heap.  Therefore, there are four common functions for my objects:
   * `*_create()` - allocate object on the heap, initialize it.
   * `*_init()` - initialize an already allocated object.
