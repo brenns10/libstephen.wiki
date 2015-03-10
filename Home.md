@@ -24,6 +24,7 @@ If you're still reading, you must be dead set on using libstephen.  Here are the
 
 * [List Interface](List Interface)
 * [Iterator](Iterator)
+* [Error Handling](Error Handling)
 
 ## Data Structures
 
