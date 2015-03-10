@@ -20,6 +20,11 @@ If you're still reading, you must be dead set on using libstephen.  Here are the
   * A generic "list" data type, which is implemented by all list data structures.
   * A generic "iterator" for iterating over any data structure.  Can also be used to make generators!
 
+## Abstractions
+
+* [List Interface](List Interface)
+* [Iterator](Iterator)
+
 ## Data Structures
 
 * [Linked List (smb_ll)](Linked List (smb_ll))
