@@ -39,8 +39,8 @@ In fact, libstephen provides helper functions for doing exactly this when alloca
 
   ```c
   string = smb_renew(char, string, 4);
-  string[2] = "!";
-  string[3] = "\0";
+  string[2] = '!';
+  string[3] = '\0';
   printf("%s\n", string);
   //STDOUT: hi!
   ```
