@@ -39,6 +39,7 @@ smb_iter it = // something returning an iterator to a list of numbers
 DATA d;
 
 while (it.has_next(&it)) {
+  d = it.next(&it);
   printf("List element: %ld\n", d.data_llint);
 }
 it.destroy(&it);
