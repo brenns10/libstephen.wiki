@@ -1,4 +1,4 @@
-The iterator struct (`smb_iter`) is my reaction to the high overhead of the list interface.  The list interface allows for some powerful testing and more generic code, but it is frequently more than you really need.  Even more importantly, the list interface doesn't provide linear time iteration on linked lists (iterating via `get` is ![equation](http://www.sciweavers.org/upload/Tex2Img_1425999827/render.png)).
+The iterator struct (`smb_iter`) is my reaction to the high overhead of the list interface.  The list interface allows for some powerful testing and more generic code, but it is frequently more than you really need.  Even more importantly, the list interface doesn't provide linear time iteration on linked lists (iterating via `get` is `O(N^2)`).
 
 So, the iterator aims to provide a read-only, iterate-once interface to getting data from a data structure.  It has a drastically reduced set of features, making it much more space efficient.  Additionally, iterators can be implemented for anything, not just data structures.  They can be used to implement generators, and use them just like lists (this is *heavily* influenced by Python).
 
