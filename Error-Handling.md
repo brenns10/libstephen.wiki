@@ -7,8 +7,8 @@ libstephen takes the second approach.
 ## Why a pointer to a status variable?
 
 I thought long and hard about which approach to take, and I settled on this for the following reasons:
-* When a function returns a value, you expect that to be a useful value that you asked the function to produce.  Returning an error code makes it look like the error code was something you needed from the function.
-* When you look at the signature of a function that returns an error code, it makes the actual return values hard to find, since they have to be shoved into the argument list as an "out parameter".
+* When a function returns a value, you expect it is a "result" of the computation.  Returning an error code makes it look like the error code was something the function computed.  This ruins the semantics of the function signature.
+* Error codes on return values require reading the documentation on the function *every time you call it*.  Some may use -1 as the error code, others may use 0, or NULL, or some other strategy.  Plus, error return values reduce the number of possible return values for the actual result of the function (what if your function has a legitimate reason to return -1?).
 * If a function returns a status, it is laughably easy to just *ignore* it by not capturing the result of that expression.  When it is an out parameter, you *have* to create a variable to store it in, which means no ignoring it.
 
 ## Values
