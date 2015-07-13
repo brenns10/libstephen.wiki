@@ -49,7 +49,7 @@ al_append(list, d);
 d.data_llint = 1;
 al_append(list, d);
 
-al_free(list);
+al_delete(list);
 ```
 
 ## Structure
