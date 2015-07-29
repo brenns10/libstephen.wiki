@@ -1,8 +1,12 @@
-The array list (`smb_al`) is a dynamically expanding array of `DATA`.  Its benefits over a linked list are constant time access, with the drawback of linear time insertion.  Data is more localized in array lists, but must be copied from time to time as the list expands.
+The array list (`smb_al`) is a dynamically expanding array of `DATA`.  Its
+benefits over a linked list are constant time access, with the drawback of
+linear time insertion.  Data is more localized in array lists, but must be
+copied from time to time as the list expands.
 
 ## Operations
 
-The array list supports the four normal creation and deletion functions, which create an empty list.  Here are some array list operations:
+The array list supports the four normal creation and deletion functions, which
+create an empty list.  Here are some array list operations:
 
 ```c
 void al_append(smb_al *list, DATA newData);
@@ -21,7 +25,10 @@ int al_length(const smb_al *list);
 int al_index_of(const smb_al *list, DATA d, DATA_COMPARE comp);
 ```
 
-These operations are identical to the corresponding ones on the linked list.  Appending is done in constant time, except when the array must be expanded.  Insertions (including prepend) are linear time, while get/set operations are constant.
+These operations are identical to the corresponding ones on the linked list.
+Appending is done in constant time, except when the array must be expanded.
+Insertions (including prepend) are linear time, while get/set operations are
+constant.
 
 These will get you a generic list:
 
@@ -67,4 +74,6 @@ typedef struct smb_al
 } smb_al;
 ```
 
-The `data` pointer points to the dynamically-allocated array of `DATA`.  `length` contains the number of items in the list, while `allocated` indicates how many `DATA` are currently allocated in the block pointed by `data`.
+The `data` pointer points to the dynamically-allocated array of `DATA`.
+`length` contains the number of items in the list, while `allocated` indicates
+how many `DATA` are currently allocated in the block pointed by `data`.
