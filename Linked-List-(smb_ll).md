@@ -1,8 +1,13 @@
-The linked list struct (`smb_ll`) is a doubly-linked list.  It is made up of a chain of nodes.  Each node contains a `DATA`, as well as links to the next and previous nodes.
+The linked list struct (`smb_ll`) is a doubly-linked list.  It is made up of a
+chain of nodes.  Each node contains a `DATA`, as well as links to the next and
+previous nodes.
 
 ## Operations
 
-Like all other objects, `smb_ll` supports the four basic creation/deletion functions.  They create new, empty lists.  The deletion functions delete the struct and all nodes, but they won't free any pointers contained in DATA, naturally.
+Like all other objects, `smb_ll` supports the four basic creation/deletion
+functions.  They create new, empty lists.  The deletion functions delete the
+struct and all nodes, but they won't free any pointers contained in DATA,
+naturally.
 
 Here are some operations supported by `smb_ll`
 
@@ -23,7 +28,15 @@ int  ll_length(const smb_ll *list);
 int  ll_index_of(const smb_ll *list, DATA d, DATA_COMPARE comp);
 ```
 
-This is directly from the header.  The append and prepend functions are exactly what you'd expect.  The push/pop/peek functions make the list act like a stack.  The front ones act on the beginning of the list, and the back ones operate on the end of the list.  So `push_back` is the same as `append`.  `get`, `remove`, `insert`, and `set` provide your basic list access and modification functions.  `length` tells you the length of the list (*Don't directly access the field, I don't make any guarantee that the structs will remain the same.  They're implementation details!*).  `index_of` will find the first occurrence of a value, by a linear search.
+This is directly from the header.  The append and prepend functions are exactly
+what you'd expect.  The push/pop/peek functions make the list act like a stack.
+The front ones act on the beginning of the list, and the back ones operate on
+the end of the list.  So `push_back` is the same as `append`.  `get`, `remove`,
+`insert`, and `set` provide your basic list access and modification functions.
+`length` tells you the length of the list (*Don't directly access the field, I
+don't make any guarantee that the structs will remain the same.  They're
+implementation details!*).  `index_of` will find the first occurrence of a
+value, by a linear search.
 
 You can create generic lists with the following functions:
 
@@ -40,7 +53,8 @@ smb_iter ll_get_iter(const smb_ll *list);
 
 ## Sample Usage
 
-Using the linked list is pretty simple.  Here, I create a list, add some numbers to it, and then free it.
+Using the linked list is pretty simple.  Here, I create a list, add some numbers
+to it, and then free it.
 
 ```c
 smb_ll *list = ll_create();
@@ -56,7 +70,8 @@ ll_free(list);
 
 ## Structure
 
-The following items are implementation details, and not really necessary to use the linked list.  Here is the structure of a node:
+The following items are implementation details, and not really necessary to use
+the linked list.  Here is the structure of a node:
 
 ```c
 typedef struct smb_ll_node
