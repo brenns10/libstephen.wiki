@@ -1,4 +1,8 @@
-The list interface, defined in `libstephen/list.h`, is designed to be an implementation-agnostic interface to a list.  It comes at a very high price.  It is a struct containing a large set of function pointers, and a pointer to data.  This means that you have a powerful, full-featured interface to the list.  However, frequently using this interface is probably inefficient.
+The list interface, defined in `libstephen/list.h`, is designed to be an
+implementation-agnostic interface to a list.  It comes at a very high price.  It
+is a struct containing a large set of function pointers, and a pointer to data.
+This means that you have a powerful, full-featured interface to the list.
+However, frequently using this interface is probably inefficient.
 
 ## Operations
 
@@ -28,7 +32,10 @@ These operations are most of the useful features of the array and linked lists.
 
 ## Sample Usage
 
-The following code is straight from one of my simpler tests for lists.  It works with linked lists or array lists (but a linked list is created here).  Each iteration the following code adds a number to the list, and then verifies that the list contains the expected values.
+The following code is straight from one of my simpler tests for lists.  It works
+with linked lists or array lists (but a linked list is created here).  Each
+iteration the following code adds a number to the list, and then verifies that
+the list contains the expected values.
 
 ```c
 smb_status status = SMB_SUCCESS;
