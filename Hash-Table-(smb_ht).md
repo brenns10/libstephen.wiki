@@ -4,7 +4,8 @@ lookup.  A hash table needs enough memory to ensure that the table is about half
 empty, in order to work properly.  So, the table basically trades off memory for
 access speed.
 
-## Infrastructure
+Infrastructure
+--------------
 
 Hash tables need a good deal more infrastructure than a simple list needs.  A
 list can store values without knowing or caring about their type.  On the other
@@ -63,7 +64,8 @@ void freer(DATA d)
 }
 ```
 
-## Operations
+Operations
+----------
 
 With those function pointer types in hand, we can do a lot of fun hash table
 stuff.  Here is a list of operations, straight from the header:
@@ -92,7 +94,8 @@ We have insertion, removal, and retrieval.  There's also a printing function,
 which is really more of a debugging print function.  It reveals some of the
 structure of the hash table, which is good for debugging.
 
-## Sample Usage
+Sample Usage
+------------
 
 Here's an example of a using a hash table:
 
@@ -111,7 +114,8 @@ printf("%s: %s\n", d1.data_ptr, d2.data_ptr);
 //STDOUT: stephen: brennan
 ```
 
-## Structure
+Structure
+---------
 
 The hash table structure I use could definitely be improved, and I may improve
 it in the future.  Currently, it uses the simplest possible method for resolving

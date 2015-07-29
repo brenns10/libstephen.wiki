@@ -2,7 +2,8 @@ The linked list struct (`smb_ll`) is a doubly-linked list.  It is made up of a
 chain of nodes.  Each node contains a `DATA`, as well as links to the next and
 previous nodes.
 
-## Operations
+Operations
+----------
 
 Like all other objects, `smb_ll` supports the four basic creation/deletion
 functions.  They create new, empty lists.  The deletion functions delete the
@@ -51,7 +52,8 @@ And you can get an iterator for a list with this function:
 smb_iter ll_get_iter(const smb_ll *list);
 ```
 
-## Sample Usage
+Sample Usage
+------------
 
 Using the linked list is pretty simple.  Here, I create a list, add some numbers
 to it, and then free it.
@@ -68,7 +70,8 @@ ll_append(list, d);
 ll_free(list);
 ```
 
-## Structure
+Structure
+---------
 
 The following items are implementation details, and not really necessary to use
 the linked list.  Here is the structure of a node:

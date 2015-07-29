@@ -21,7 +21,8 @@ Plus, functions operating on iterators are very generic:
 * Printer function would print the items of a list.
 * Copy functions could copy data from an iterator into a new list.
 
-## Structure & Function
+Structure & Function
+--------------------
 
 The iterator's structure and function are tied together.  It's a bit difficult
 to use one without the other.
@@ -54,7 +55,8 @@ iterator, and then frees it.  The reason they do exist is so that new and
 exciting iterator implementations can have support for freeing up resources if
 necessary.
 
-## Sample Usage
+Sample Usage
+------------
 
 Here is a typical use of an iterator:
 

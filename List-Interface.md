@@ -4,7 +4,8 @@ is a struct containing a large set of function pointers, and a pointer to data.
 This means that you have a powerful, full-featured interface to the list.
 However, frequently using this interface is probably inefficient.
 
-## Operations
+Operations
+----------
 
 ```c
 typedef struct smb_list
@@ -30,7 +31,8 @@ typedef struct smb_list
 
 These operations are most of the useful features of the array and linked lists.
 
-## Sample Usage
+Sample Usage
+------------
 
 The following code is straight from one of my simpler tests for lists.  It works
 with linked lists or array lists (but a linked list is created here).  Each

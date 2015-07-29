@@ -6,7 +6,8 @@ are reported in one of two ways in C code:
 
 libstephen takes the second approach.
 
-## Why a pointer to a status variable?
+Why a pointer to a status variable?
+-----------------------------------
 
 I thought long and hard about which approach to take, and I settled on this for
 the following reasons:
@@ -24,7 +25,8 @@ the following reasons:
   not capturing the result of that expression.  When it is an out parameter, you
   *have* to create a variable to store it in, which means no ignoring it.
 
-## Values
+Values
+------
 
 The status variable type is just an `int`, but typedef'd to `smb_status`.  There
 are a handful of predefined error values:
@@ -35,7 +37,8 @@ are a handful of predefined error values:
 * `SMB_NOT_FOUND_ERROR` - hash key not found in hash table
 * `SMB_STOP_ITERATION` - when an iterator stops iterating
 
-## Memory allocation errors
+Memory allocation errors
+------------------------
 
 Memory allocation errors are not included here.  It's nearly impossible to
 recover from an out of memory error.  The code to try to handle them clutters up
@@ -75,7 +78,8 @@ allocating memory.  Here they are:
   smb_free(string);
   ```
 
-## Assertions
+Assertions
+----------
 
 Finally, there are plenty of situations when an error should not occur, but you
 still have to pass and check a status variable.  In those situations, `assert()`

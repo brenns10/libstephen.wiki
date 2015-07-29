@@ -3,7 +3,8 @@ benefits over a linked list are constant time access, with the drawback of
 linear time insertion.  Data is more localized in array lists, but must be
 copied from time to time as the list expands.
 
-## Operations
+Operations
+----------
 
 The array list supports the four normal creation and deletion functions, which
 create an empty list.  Here are some array list operations:
@@ -43,7 +44,8 @@ And this will create an iterator:
 smb_iter al_get_iter(const smb_al *list);
 ```
 
-## Sample Usage
+Sample Usage
+------------
 
 This is some sample code identical to the one I used to show the linked list:
 
@@ -59,7 +61,8 @@ al_append(list, d);
 al_delete(list);
 ```
 
-## Structure
+Structure
+---------
 
 *Here be implementation details!*
 

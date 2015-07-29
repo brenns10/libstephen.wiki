@@ -4,7 +4,8 @@ documentation here is not exhaustive.  If you really want to know the full
 interface of libstephen, there is no substitute for diving into the headers or
 the implementations.
 
-## Introductory Notes
+Introductory Notes
+------------------
 
 libstephen is a personal creation.  It's an experiment on the best way to write
 an API (for the implementer, and the user -- I am both).  That means that the
@@ -45,19 +46,22 @@ basic ideas of the library:
     * A generic "iterator" for iterating over any data structure.  Can also be
       used to make generators!
 
-## Abstractions
+Abstractions
+------------
 
 * [List Interface](List Interface)
 * [Iterator](Iterator)
 * [Error Handling](Error Handling)
 
-## Data Structures
+Data Structures
+---------------
 
 * [Linked List (smb_ll)](Linked List (smb_ll))
 * [Array List (smb_al)](Array List (smb_al))
 * [Hash Table (smb_ht)](Hash Table (smb_ht))
 
-## Utilities
+Utilities
+---------
 
 * Argument Parsing
 * [Unit Testing](Unit Testing)

@@ -8,7 +8,8 @@ assertions.  There's really no escape from a good deal of boilerplate to get it
 to work.  But I happen to use YaSnippet in Emacs, so I have defined
 auto-expanding snippets for creating tests and groups.
 
-## History
+History
+-------
 
 One of the motivations behind the unit testing framework is to "keep it simple,
 stupid."  I figured it would be horrible if I spent more time debugging my unit
@@ -37,7 +38,8 @@ So, I removed the feature, which meant that tests couldn't detect memory leaks
 any more.  But I didn't miss it too much, since it's nearly as easy to run
 `valgrind bin/release/test` as it is to run `bin/release/test`.
 
-## Operations
+Operations
+----------
 
 ```c
 smb_ut_test *su_create_test(char *description, int (*run)());
@@ -61,7 +63,8 @@ number of the assertion that failed.
 Test assertions are done with the macro `TEST_ASSERT(condition);`.  On failure,
 it returns the current line number.
 
-## Sample Use
+Sample Use
+----------
 
 Here is a sample from some of libstephen's unit tests:
 
