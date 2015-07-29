@@ -1,12 +1,23 @@
-The hash table associates keys with values.  It uses a "hash" to determine the location of a key inside an array, and uses that to achieve nearly constant time lookup.  A hash table needs enough memory to ensure that the table is about half empty, in order to work properly.  So, the table basically trades off memory for access speed.
+The hash table associates keys with values.  It uses a "hash" to determine the
+location of a key inside an array, and uses that to achieve nearly constant time
+lookup.  A hash table needs enough memory to ensure that the table is about half
+empty, in order to work properly.  So, the table basically trades off memory for
+access speed.
 
 ## Infrastructure
 
-Hash tables need a good deal more infrastructure than a simple list needs.  A list can store values without knowing or caring about their type.  On the other hand, a hash table needs to know the data type of its keys for these reasons:
-* Hashing!  A hash function takes a key and produces a number, which can hopefully be used to index into the table.  You need to know the data type in order to come up with a good hash table.
-* Equality testing!  A hash function is bound to have collisions.  So, a hash table needs to be able to check whether keys are equal, and that means knowing the type of the keys.
+Hash tables need a good deal more infrastructure than a simple list needs.  A
+list can store values without knowing or caring about their type.  On the other
+hand, a hash table needs to know the data type of its keys for these reasons:
+* Hashing!  A hash function takes a key and produces a number, which can
+  hopefully be used to index into the table.  You need to know the data type in
+  order to come up with a good hash table.
+* Equality testing!  A hash function is bound to have collisions.  So, a hash
+  table needs to be able to check whether keys are equal, and that means knowing
+  the type of the keys.
 
-To handle this, the hash table takes function pointers of two different types.  The first is called `HASH_FUNCTION`:
+To handle this, the hash table takes function pointers of two different types.
+The first is called `HASH_FUNCTION`:
 
 ```c
 typedef unsigned int (*HASH_FUNCTION)(DATA toHash);
@@ -16,7 +27,10 @@ unsigned int my_hash(DATA toHash) {
 }
 ```
 
-That `typedef` is a bit cryptic, but it is a function pointer to a function that takes a `DATA` and returns an `unsigned int`.  The function below that is a hash function that implements the `HASH_FUNCTION` signature.  The only hash functions in libstephen are `ht_string_hash` for strings.
+That `typedef` is a bit cryptic, but it is a function pointer to a function that
+takes a `DATA` and returns an `unsigned int`.  The function below that is a hash
+function that implements the `HASH_FUNCTION` signature.  The only hash functions
+in libstephen are `ht_string_hash` for strings.
 
 The other type of function pointer that is defined is `DATA_COMPARE`:
 
@@ -28,9 +42,18 @@ int compare_int(DATA d1, DATA d2)
 }
 ```
 
-This function compares two `DATA`.  It returns 0 if they are equal.  It returns `> 0` if `d1 > d2`, and `< 0` if `d1 < d2`.  These can also be used for sorting, if I decide to implement it.  Comparisons are implemented for integers, doubles, pointer values, and strings.
+This function compares two `DATA`.  It returns 0 if they are equal.  It returns
+`> 0` if `d1 > d2`, and `< 0` if `d1 < d2`.  These can also be used for sorting,
+if I decide to implement it.  Comparisons are implemented for integers, doubles,
+pointer values, and strings.
 
-One other function pointer is declared, in order to make it easier for users to free values from the table.  If you wanted to remove a (key, value) pair from the table, where the value was a pointer to a data structure, chances are you'd need to free it first.  So, you'd end up looking up the value, freeing it, then removing it from the table.  Instead, I've made a function pointer type that will act on a DATA, allowing you to specify an action to happen before removing an item from the table!
+One other function pointer is declared, in order to make it easier for users to
+free values from the table.  If you wanted to remove a (key, value) pair from
+the table, where the value was a pointer to a data structure, chances are you'd
+need to free it first.  So, you'd end up looking up the value, freeing it, then
+removing it from the table.  Instead, I've made a function pointer type that
+will act on a DATA, allowing you to specify an action to happen before removing
+an item from the table!
 
 ```c
 typedef void (*DATA_ACTION)(DATA d);
@@ -42,7 +65,8 @@ void freer(DATA d)
 
 ## Operations
 
-With those function pointer types in hand, we can do a lot of fun hash table stuff.  Here is a list of operations, straight from the header:
+With those function pointer types in hand, we can do a lot of fun hash table
+stuff.  Here is a list of operations, straight from the header:
 
 ```c
 void ht_init(smb_ht *pTable, HASH_FUNCTION hash_func, DATA_COMPARE equal);
@@ -60,9 +84,13 @@ DATA ht_get(smb_ht const *pTable, DATA dKey, smb_status *status);
 void ht_print(smb_ht const *pTable, int full_mode);
 ```
 
-I've included the `init`/`create`/`delete`/`destroy` functions, because the `delete` and `destroy` ones have `_act` variants that apply an action to every value in the table, before destroying the table.
+I've included the `init`/`create`/`delete`/`destroy` functions, because the
+`delete` and `destroy` ones have `_act` variants that apply an action to every
+value in the table, before destroying the table.
 
-We have insertion, removal, and retrieval.  There's also a printing function, which is really more of a debugging print function.  It reveals some of the structure of the hash table, which is good for debugging.
+We have insertion, removal, and retrieval.  There's also a printing function,
+which is really more of a debugging print function.  It reveals some of the
+structure of the hash table, which is good for debugging.
 
 ## Sample Usage
 
@@ -85,7 +113,10 @@ printf("%s: %s\n", d1.data_ptr, d2.data_ptr);
 
 ## Structure
 
-The hash table structure I use could definitely be improved, and I may improve it in the future.  Currently, it uses the simplest possible method for resolving collisions: chaining.  Basically, each bucket is a linked list.  In the future, I might change to quadratic probing.  Anyhow, here is the hash table itself:
+The hash table structure I use could definitely be improved, and I may improve
+it in the future.  Currently, it uses the simplest possible method for resolving
+collisions: chaining.  Basically, each bucket is a linked list.  In the future,
+I might change to quadratic probing.  Anyhow, here is the hash table itself:
 
 ```c
 typedef struct smb_ht
