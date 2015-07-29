@@ -59,10 +59,13 @@ Data Structures
 * [Linked List (smb_ll)](Linked List (smb_ll))
 * [Array List (smb_al)](Array List (smb_al))
 * [Hash Table (smb_ht)](Hash Table (smb_ht))
+* Bit field (smb_bf)
+* Character Buffer (cbuf)
 
 Utilities
 ---------
 
 * [Argument Parsing](Argument Parsing)
 * [Unit Testing](Unit Testing)
+* Logging
 * [Regular Expressions](Regular Expressions)
