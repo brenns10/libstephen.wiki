@@ -50,6 +50,26 @@ basic ideas of the library:
     * A generic "iterator" for iterating over any data structure.  Can also be
       used to make generators!
 
+Miscellaneous
+-------------
+
+After having the `DATA` union around for so long, I've gotten tired of having to
+create a `DATA` on the stack, assign a value to it, and then send that to my
+functions.  So, I created a set of macros which expand to `DATA` literals, so
+you don't have to do that:
+
+```c
+DATA an_integer = LLINT(12);
+DATA a_pointer = PTR(NULL);
+DATA a_long_double = DBL(1.2);
+
+// sample usage
+smb_ll *list = ll_create();
+ll_append(list, LLINT(10));
+ll_append(list, LLINT(20));
+ll_append(list, PTR("this is code for demonstration only!"));
+```
+
 Abstractions
 ------------
 
