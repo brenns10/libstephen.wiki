@@ -14,14 +14,24 @@ what features my regular expression engine has:
     * Negate them with a `^`
     * Use a hyphen in a character class by putting it at the end
 * Special character classes: `\d`, `\w`, `\s`, etc.
-* Sub-expressions (using parentheses)
+* Sub-expressions: `(sub-expression here)`
 * Logical OR using `|` bar.
 * Kleene star `*`
 * At least one `+`
 * Zero or one `?`
 * Backslash escaping
+* Capture groups: `(?expression to be captured here)`
 
-There is no capturing, but it's something I'm considering implementing.
+A few notes on capturing:
+
+* Be careful with capture groups.  They're newly implemented, and probably very
+  buggy.  For instance, I'm not sure how something like this: `(?\d+)+` would
+  work, let alone `(?\d*)*`.  Make sure you place adjacent capture groups in a
+  way that you can always tell them apart, so the engine doesn't get "confused".
+* **Don't do nested captures!** My engine *definitely* doesn't support this.
+  While the matching shouldn't crash and burn, the capture groups returned will
+  almost certainly be junk.
+
 
 Functions
 ---------
@@ -51,7 +61,9 @@ bool fsm_sim_det(fsm *f, const wchar_t *input);
 fsm_sim *fsm_sim_nondet_begin(fsm *f);
 int fsm_sim_nondet_state(const fsm_sim *s, wchar_t input);
 void fsm_sim_nondet_step(fsm_sim *s, wchar_t input);
+smb_al *fsm_sim_get_captures(fsm_sim *sim);
 bool fsm_sim_nondet(fsm *f, const wchar_t *input);
+bool fsm_sim_nondet_capture(fsm *f, const wchar_t *input, smb_al **capture);
 ```
 
 Any `fsm` returned by the `regex_parse()` function is going to be very
@@ -63,3 +75,9 @@ functions `regex_search()` or `fsm_search()` (declared in `regex.h`, implemented
 in `src/regex/search.c`) may teach you a bit about how you would do such
 searches, or you can just use one of them (they will find all occurrences of a
 pattern in a search text).
+
+If you're looking to get your captured groups, you'll have to go with
+`fsm_sim_nondet_capture()`, which takes an out-parameter which gets assigned a
+pointer to a list of integers (the start/stop indices of the groups).  It will
+return NULL for 0 captures, and it'll do nothing if the simulation is rejected
+or if you provide NULL as the `capture` argument.
