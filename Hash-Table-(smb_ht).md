@@ -1,3 +1,10 @@
+```c
+#include "libstephen/ht.h"
+```
+
+* [Header (master)](https://github.com/brenns10/libstephen/blob/master/inc/libstephen/ht.h)
+* [Implementation (master)](https://github.com/brenns10/libstephen/blob/master/src/hashtable.c)
+
 The hash table associates keys with values.  It uses a "hash" to determine the
 location of a key inside an array, and uses that to achieve nearly constant time
 lookup.  A hash table needs enough memory to ensure that the table is about half
