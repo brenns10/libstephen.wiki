@@ -4,6 +4,10 @@ documentation here is not exhaustive.  If you really want to know the full
 interface of libstephen, there is no substitute for diving into the headers or
 the implementations.
 
+The [Libstephen Tool Site](http://stephen-brennan.com/libstephen) has links to
+code coverage reports, automatically generated documentation, and this Wiki.
+Check it out!.
+
 Introductory Notes
 ------------------
 
