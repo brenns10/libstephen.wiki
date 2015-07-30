@@ -60,7 +60,7 @@ Data Structures
 * [Array List (smb_al)](Array List (smb_al))
 * [Hash Table (smb_ht)](Hash Table (smb_ht))
 * Bit field (smb_bf)
-* Character Buffer (cbuf)
+* [Character Buffer (cbuf)](Character Buffer (cbuf))
 
 Utilities
 ---------
