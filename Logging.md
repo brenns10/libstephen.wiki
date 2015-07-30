@@ -2,6 +2,9 @@
 #include "libstephen/log.h"
 ```
 
+* [Header (master)](https://github.com/brenns10/libstephen/blob/master/inc/libstephen/log.h)
+* [Implementation (master)](https://github.com/brenns10/libstephen/blob/master/src/log.c)
+
 Logging is a very useful way to record messages about your program's operation
 so you can debug it later.  Since C's debugging tools are rather difficult
 (encouraging so-called `printf` debugging), having a sane logging setup that can
