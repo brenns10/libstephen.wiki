@@ -1,3 +1,10 @@
+```c
+#include "libstephen/al.h"
+```
+
+* [Header (master)](https://github.com/brenns10/libstephen/blob/master/inc/libstephen/al.h)
+* [Implementation (master)](https://github.com/brenns10/libstephen/blob/master/src/arraylist.c)
+
 The array list (`smb_al`) is a dynamically expanding array of `DATA`.  Its
 benefits over a linked list are constant time access, with the drawback of
 linear time insertion.  Data is more localized in array lists, but must be
