@@ -1,3 +1,10 @@
+```c
+#include "libstephen/ad.h"
+```
+
+* [Header (master)](https://github.com/brenns10/libstephen/blob/master/inc/libstephen/ad.h)
+* [Implementation (master)](https://github.com/brenns10/libstephen/blob/master/src/args.c)
+
 For practical programs, argument parsing is a large part of what you do.  So,
 having a simple library to help you build normal command line interfaces can
 save you plenty of time.  The library in `libstephen/ad.h` provides a basic
