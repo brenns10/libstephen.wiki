@@ -1,3 +1,10 @@
+```c
+#include "libstephen/ut.h"
+```
+
+* [Header (master)](https://github.com/brenns10/libstephen/blob/master/inc/libstephen/ut.h)
+* [Implementation (master)](https://github.com/brenns10/libstephen/blob/master/src/smbunit.c)
+
 libstephen includes a rather spartan unit testing framework.  I once nicknamed
 it "SmbUnit", and thus all the functions begin with `su_`.  Meanwhile, the
 header file is `libstephen/ut.h`.  This is a rather annoying inconsistency, and
