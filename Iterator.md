@@ -1,3 +1,9 @@
+```c
+#include "libstephen/list.h"
+```
+
+* [Header (master)](https://github.com/brenns10/libstephen/blob/master/inc/libstephen/list.h)
+
 The iterator struct (`smb_iter`) is my reaction to the high overhead of the list
 interface.  The list interface allows for some powerful testing and more generic
 code, but it is frequently more than you really need.  Even more importantly,
